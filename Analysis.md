@@ -14,6 +14,8 @@
 ## Non-Functional Requirements
 1. Performance
    - From submitting the file the receiving test results should complete in a reasonable time frame.
+2. Accuracy
+   - Tests and feedback provided should be in accordance with the rubric and produce correct results
 # Use Cases
 ### Use Case 1: Process Java File Submissions
 Actors: Instructor/Student (User)<br>
