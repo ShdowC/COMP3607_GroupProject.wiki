@@ -71,6 +71,35 @@ public class JavaFileProcessor implements TestObserver {
 public class Evaluator extends JavaFileProcessor {
     public TestResult evaluateJavaFile(File javaFile, Map<String, RequiredClassInfo> requiredClassInfo) 
 ```
+## _Strategy:_
+The strategy pattern was used with the following classes: FileProcessor (Strategy),
+JavaFileProcessor (Concrete Strategy), JavaFileParser (Concrete Strategy), SubmissionFolderBuilder (Context). The context delegates the different file processing to the two strategy classes that have their own implemented algorithm. Benefits of this pattern are that it simplifies maintenance since strategies are independent and is dynamic since strategies can be switched at runtime. Code snippets of this design pattern in use can be seen below:
+* Strategy:
+```java
+public interface FileProcessor {
+    void processFile(String filePath);
+}
+```
+* Concrete Strategies:
+```java
+public class JavaFileProcessor implements TestObserver, FileProcessor {
+    private static final Logger LOGGER = Logger.getLogger(JavaFileProcessor.class.getName());
+    private JavaFileParser parser = new JavaFileParser();
+```
+```java
+public class JavaFileParser implements FileProcessor{
+    private static final Logger LOGGER = Logger.getLogger(JavaFileParser.class.getName());
+```
+* Context:
+```java
+public class SubmissionFolderBuilder {
+
+    private TestSubject testSubject = new TestSubject();
+
+    public void addObserver(TestObserver observer) {
+        testSubject.addObserver(observer);
+    }
+```
 # Conformance to SOLID
 ### Single Responsibility
 * Each class is dedicated to handling a single responsibility. Classes were appropriately named and the classes that dealt with the same area (file extraction, pdf generation, file evaluation etc.) were grouped together and put in a folder with an appropriate name. An example of code that demonstrates this principle is the GeneratePdfReport class. This class defines a method that accepts a Student ID, a list of test results and the extracted student submission folder. It then creates a pdf report that includes the student id and test result information, within the student submission folder.
