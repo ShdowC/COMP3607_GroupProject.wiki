@@ -61,3 +61,5 @@ Description: The user would register a TestObserver object to the TestSubject us
 Actors: User/Instructor<br>
 Description: Provide a detailed summary of the java files test results which are stored in TestResult whereby getResultSummary() is used to obtain data in a user friendly format, it includes a breakdown of the classes, methods, attributes.
 
+## Target Students
+Students enrolled in Object-Oriented Programming I course are the target demographic since it is a Java centric course.
