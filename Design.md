@@ -161,4 +161,5 @@ public class JavaFileProcessor implements TestObserver {
     }
 ```
 # Class Diagram
-//Link to class diagram
+![COMP3607ProjectClassDiagram (1) drawio](https://github.com/user-attachments/assets/209efec3-1f92-4097-9f79-0250b400c6d2)
+https://drive.google.com/file/d/1mOb09nYH4Oyj-Dua-DHlhS9iZB_PbxCO/view?usp=sharing
