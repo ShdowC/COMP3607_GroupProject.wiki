@@ -14,3 +14,4 @@ Result: with adequate details logged, users have more clarity in operations and 
 Purpose: ensuring that the generated file is not corrupted, properly formatted and able to convey necessary information
 Result: the generated .pdf report accurately displays necessary test result information as required.
 ## Demo Video Link
+https://youtu.be/IZGxWxmPoH0?feature=shared
