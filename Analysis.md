@@ -29,19 +29,35 @@
 6. _**Accuracy**_
    - Tests and feedback reports provided must be in accordance with the rubric and produce correct results.
 # Use Cases
-### Use Case 1: Process Java File Submissions
-Actors: Instructor/Student (User)<br>
-Description: Process a collection of java files submitted from a ZIP file, the user first provides the ZIP file containing the compressed files, then the ZipExtractor extracts the files, the SubmissionFolderBuilder organizes these extracted files into a SubmissionFolder Object. The JavaFileProcessor then processes the java files within each folder by parsing classes methods and interface declarations.
+### Use Case 1: Extract the submission files
+Actors: Instructor/Student<br>
+Description: The user using the CLI to provide the ZIP file and the output directory path chooses the file to be processed, the ZipExtractor processes the file using extractZipFile() whereby the contents are extracted into the specified directory path.
 
-### Use Case 2: Run Test on Submissions
-Actors: Instructor/Student (User)<br>
-Description: Run a series of test on the processed java files; the user would start the process, then JavaFileSubmission objects in SubmissionFolder are executed performing runTests() on them.
+### Use Case 2: Building Submission Folder
+Actors: Instructor/Student<br>
+Description: The user would initialize the SubmissionFolderBuilder with a Test Subject object, then the SubmissionFolderBuilder validates the contents and structure within the folder. After validation the buildFolder() method then creates a SubmissionFolder object for further processing.
 
-### Use Case 3: Generate Reports
-Actors: Instructor/Student (User)<br>
-Description:  Generate PDF reports on the processed java file submissions; the DocBase contains the test results and the PDF generator creates a formatted report based on the breakdown of test results by class, methods and test outcomes for each submission.
+### Use Case 3: Parsing and analyzing the java files
+Actors: Instructor/Student<br>
+Description: Parse the files and extracts their classes, methods, attributes and interfaces for validation using JavaFileParser for each file in SubmissionFolder, the JavaFileParser is what extracts the classes, methods and attributes using the methods parseClassesFromFile() and parseMethodsFromFile(), to then pass the information back toJavaFileProcessor
 
-### Use Case 4: Extract ZIP files
-Actors: Instructor/Student (User)<br>
-Description: Extract the ZIP files; the user uploads a ZIP file in the submission box, the ZipExtractor processes the file and extracts its contents.
-# Target Students
+### Use Case 4: Validate java submissions
+Actors: Instructor/Student<br>
+Description: validate a java file using the required specification, it uses the evaluateJavaFile() and checks the required classes, methods, attributes etc using the RequiredClassInfo, then the results are stored in TestResult
+
+### Use case 5: Notify test observers of results
+Actors: Instructor/Student<br>
+Description: update/notify/give more information about the status of the processed results of the submission.
+
+### Use Case 6: Generate Reports
+Actors: User/Instructor<br>
+Description:  Generate PDF reports which summarizes the details reports based on extracted classes, methods and interfaces form the student submission, first the GeneratorPdfReport gathers data from the TestResult and creates the summary of the elements (classes, methods and interfaces) and generated the .pdf report.
+
+### Use Case 7: Managing the the observers
+Actors: User/Instructor<br>
+Description: The user would register a TestObserver object to the TestSubject using the addObserver() method. The user has the ability to deregister observers if need be using the removeObservers() method. Upon processing a submission folder the notifyObservers() method should be used to inform all registered observers that it has been processed.
+
+### Use case 8: Evaluate and summary test results
+Actors: User/Instructor<br>
+Description: Provide a detailed summary of the java files test results which are stored in TestResult whereby getResultSummary() is used to obtain data in a user friendly format, it includes a breakdown of the classes, methods, attributes.
+
